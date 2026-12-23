@@ -120,6 +120,8 @@ def test_tracker_never_repeats_a_timestamp(tmp_path, monkeypatch):
     hands, faces = FakeLandmarker(), FakeLandmarker()
     monkeypatch.setattr(detector.vision.HandLandmarker, "create_from_options", lambda options: hands)
     monkeypatch.setattr(detector.vision.FaceLandmarker, "create_from_options", lambda options: faces)
+    # Gerçek mp.Image yerel kütüphane (libEGL) ister; burada yalnız zaman damgası sınanıyor.
+    monkeypatch.setattr(detector.mp, "Image", lambda **kwargs: None)
     tracker = Tracker(hand_model=model, face_model=model)
     frame = np.zeros((48, 64, 3), dtype=np.uint8)
     for ts in (100, 100, 90, 200):
