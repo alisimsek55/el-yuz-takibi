@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import numpy as np
 import pytest
 
@@ -100,3 +102,26 @@ def test_tracker_closes_hand_model_if_face_model_fails(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="bozuk model"):
         Tracker(hand_model=hand_file, face_model=face_file)
     assert hands.closed
+
+
+def test_tracker_never_repeats_a_timestamp(tmp_path, monkeypatch):
+    """MediaPipe VIDEO modu aynı ya da geri giden zaman damgasında hata verir."""
+    model = tmp_path / "model.task"
+    model.write_bytes(b"x")
+
+    class FakeLandmarker:
+        def __init__(self):
+            self.timestamps = []
+
+        def detect_for_video(self, image, timestamp_ms):
+            self.timestamps.append(timestamp_ms)
+            return SimpleNamespace(hand_landmarks=[], face_landmarks=[])
+
+    hands, faces = FakeLandmarker(), FakeLandmarker()
+    monkeypatch.setattr(detector.vision.HandLandmarker, "create_from_options", lambda options: hands)
+    monkeypatch.setattr(detector.vision.FaceLandmarker, "create_from_options", lambda options: faces)
+    tracker = Tracker(hand_model=model, face_model=model)
+    frame = np.zeros((48, 64, 3), dtype=np.uint8)
+    for ts in (100, 100, 90, 200):
+        tracker.process(frame, ts)
+    assert hands.timestamps == faces.timestamps == [100, 101, 102, 200]
