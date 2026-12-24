@@ -6,8 +6,6 @@
 
 Web kamerasından **gerçek zamanlı el ve yüz referans noktası (landmark) takibi** yapan masaüstü uygulaması. Görüntü OpenCV ile alınır, tespit **MediaPipe Tasks API** (`HandLandmarker` + `FaceLandmarker`) ile yapılır, arayüz Tkinter + ttkbootstrap ile yazılmıştır. Tespit arka plan iş parçacığında çalıştığı için model çalışırken pencere donmaz.
 
-![Uygulama bir eli (21 noktalı iskelet) ve bir yüzü (kontur ve iris) takip ediyor; yanda anlık sayaçlar ve FPS](docs/ekran-goruntusu.png)
-
 ## Özellikler
 
 | Özellik | Ayrıntı |

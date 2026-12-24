@@ -6,8 +6,6 @@
 
 A desktop app that tracks **hand and face landmarks from a webcam in real time**. It uses OpenCV for capture, the **MediaPipe Tasks API** (`HandLandmarker` + `FaceLandmarker`) for detection and a Tkinter + ttkbootstrap GUI. Detection runs on a background thread, so the window stays responsive while the model works.
 
-![The app tracking one hand (21-point skeleton) and one face (contours and irises), with live counters and FPS](docs/ekran-goruntusu.png)
-
 > The UI is in Turkish: *El* = hand, *Yüz* = face, *Kamerayı Başlat* = start camera, *Durdur* = stop.
 
 ## What it does
