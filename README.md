@@ -1,6 +1,6 @@
 # Real-time Hand & Face Tracking
 
-🇬🇧 English · 🇹🇷 [Türkçe](README.tr.md)
+English · [Türkçe](README.tr.md)
 
 [![Tests](https://github.com/alisimsek55/el-yuz-takibi/actions/workflows/tests.yml/badge.svg)](https://github.com/alisimsek55/el-yuz-takibi/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-cv2-5C3EE8?logo=opencv&logoColor=white) ![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks%20API-0097A7?logo=google&logoColor=white)
 
@@ -18,7 +18,7 @@ A desktop app that tracks **hand and face landmarks from a webcam in real time**
 | **Live stats** | Hand count, face count and FPS in the side panel and on the video |
 | **Camera selection** | Pick the camera index (built-in webcam is usually `0`) |
 | **Clear errors** | Missing model files or a camera that fails to open are reported in the status bar instead of crashing |
-| **Tests without hardware** | 15 pytest tests cover drawing, coordinate conversion, counting and FPS; they need neither a camera nor the model files |
+| **Tests without hardware** | 20 pytest tests cover drawing, coordinate conversion, counting, FPS, worker error handling and strictly increasing timestamps. They run without a camera or model files. |
 
 ## How it works
 

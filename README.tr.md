@@ -1,6 +1,6 @@
 # Gerçek Zamanlı El ve Yüz Takibi
 
-🇬🇧 [English](README.md) · 🇹🇷 Türkçe
+[English](README.md) · Türkçe
 
 [![Tests](https://github.com/alisimsek55/el-yuz-takibi/actions/workflows/tests.yml/badge.svg)](https://github.com/alisimsek55/el-yuz-takibi/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) ![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white) ![OpenCV](https://img.shields.io/badge/OpenCV-cv2-5C3EE8?logo=opencv&logoColor=white) ![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks%20API-0097A7?logo=google&logoColor=white)
 
@@ -16,7 +16,7 @@ Web kamerasından **gerçek zamanlı el ve yüz referans noktası (landmark) tak
 | **Anlık göstergeler** | El sayısı, yüz sayısı ve FPS hem yan panelde hem görüntü üzerinde |
 | **Kamera seçimi** | Kamera numarası seçilebilir (dahili kamera genellikle `0`) |
 | **Anlaşılır hatalar** | Eksik model dosyası veya açılamayan kamera, uygulamayı çökertmek yerine durum çubuğunda bildirilir |
-| **Donanımsız testler** | 15 pytest testi çizim, koordinat dönüşümü, sayım ve FPS mantığını doğrular; kamera ya da model dosyası gerekmez |
+| **Donanımsız testler** | 20 pytest testi çizimi, koordinat dönüşümünü, sayımı, FPS hesaplamasını, iş parçacığındaki hata yönetimini ve zaman damgalarının sürekli artmasını doğrular. Kamera veya model dosyası gerekmez. |
 
 ## Nasıl çalışır
 
